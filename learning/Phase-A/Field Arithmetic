@@ -3,42 +3,35 @@ KOALABEAR = 2**31 - 2**24 + 1
 
 class F:
     def __init__(self, v: int, p: int):
-        self.val = v % p
+        self.value = v % p
         self.p = p
 
     def __add__(self, other):
-        return (self + other) % p
+        return F(self.value+other.value,self.p)
 
     def __sub__(self, other):
-        return (self - other) % p
+        return F(self.value - other.value,self.p) 
 
     def __mul__(self, other):
-        return (self * other) % p
+        return F(self.value * other.value,self.p)
 
     def __eq__(self, other):
-        return (self % p == other % p)
+        return (self.value == other.value and self.p == other.p)
 
     def __repr__(self):
-        return f"val: {self.val}, p: {self.p}"
+        return f"value: {self.value}, p: {self.p}"
 
     def pow(self, e: int) -> int:
-        i = 0
-        x = val
-        while (2 * i != e or 2 * i != e - 1):
-            i = i + 2
-        if (2 * i == e):
-            while (i != 0):
-                x = x * x
-                i = i - 1
-        else:
-            while (i != 0):
-                x = x * x
-                i = i - 1
-            x = x * x
-        return x % p
-
+        result = F(1,self.p)
+        base = self
+        while(e>0):
+            if(e%2==1):
+                result = result*base
+            base = base*base
+            e = e//2
+        return result
     def inv(self):
-        return (val ** (p - 2)) % p
+        return self.pow(self.p - 2)
 
 
 
