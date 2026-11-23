@@ -1,0 +1,41 @@
+
+def fold_reduce(x,p):
+    if(x < p):
+        return x
+    else:
+        while(x> (1<<31)):
+            high = x >> 31
+            low = x & ((1 << 31) -1)
+            if(x == (high<<31) + low):
+                if(p==BABYBEAR):
+                    x = (high<<27) - high + low
+                else:
+                    x = (high<<24) - high + low
+        while(x>=p):
+            x = x-p
+    return x
+    
+def pprime(p):
+    R = 1<<32
+    return pow(-p,-1,R)
+
+def redc(t,p):
+    R = 1<<32
+    if (t < (p<<32)):
+        m = ((t%(R))*pprime(p))%R
+        u = (t + m*p) >> 32
+        if(u>=p):
+            u = u-p
+    return u
+
+def to_mont(x,p):
+    return ((x<<32)%p)
+
+def from_mont(x,p):
+    return (redc(x,p))
+    
+
+def mont_mul(x,y,p):
+    return (redc(x*y,p))
+
+
